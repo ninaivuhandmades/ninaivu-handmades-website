@@ -9,6 +9,22 @@ function updateBrand() {
 updateBrand();
 window.addEventListener('scroll', updateBrand, { passive: true });
 
+const revealItems = document.querySelectorAll('.collection-card, .process-grid article, .catalogue-art, .catalogue-copy');
+revealItems.forEach(item => item.classList.add('reveal'));
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.14 });
+  revealItems.forEach(item => revealObserver.observe(item));
+} else {
+  revealItems.forEach(item => item.classList.add('is-visible'));
+}
+
 if (menuToggle && nav) {
   menuToggle.setAttribute('aria-label', 'Open navigation');
   menuToggle.addEventListener('click', () => {
