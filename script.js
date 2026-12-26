@@ -2,15 +2,29 @@ const floatingBrand = document.querySelector('.floating-brand');
 const menuToggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.nav');
 
+// Dock the large opening logo into the header without allowing it to escape the viewport.
+let scrollTicking = false;
 function updateBrand() {
   if (!floatingBrand) return;
-  floatingBrand.classList.toggle('is-scrolled', window.scrollY > 70);
+  floatingBrand.classList.toggle('is-scrolled', window.scrollY > 110);
+  scrollTicking = false;
 }
+window.addEventListener('scroll', () => {
+  if (!scrollTicking) {
+    window.requestAnimationFrame(updateBrand);
+    scrollTicking = true;
+  }
+}, { passive: true });
 updateBrand();
-window.addEventListener('scroll', updateBrand, { passive: true });
 
-const revealItems = document.querySelectorAll('.collection-card, .process-grid article, .catalogue-art, .catalogue-copy');
-revealItems.forEach(item => item.classList.add('reveal'));
+// Reveal each major section gently as it enters the viewport.
+const revealItems = document.querySelectorAll(
+  '.collection-card, .process-grid article, .catalogue-art, .catalogue-copy, .magical-copy, .magical-visual, .contact > div'
+);
+revealItems.forEach((item, index) => {
+  item.classList.add('reveal');
+  item.style.transitionDelay = `${Math.min(index % 4, 3) * 90}ms`;
+});
 if ('IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -19,7 +33,7 @@ if ('IntersectionObserver' in window) {
         revealObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.14 });
+  }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
   revealItems.forEach(item => revealObserver.observe(item));
 } else {
   revealItems.forEach(item => item.classList.add('is-visible'));
