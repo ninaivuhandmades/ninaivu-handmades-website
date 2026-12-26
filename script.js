@@ -6,7 +6,7 @@ const nav = document.querySelector('.nav');
 let scrollTicking = false;
 function updateBrand() {
   if (!floatingBrand) return;
-  floatingBrand.classList.toggle('is-scrolled', window.scrollY > 90);
+  floatingBrand.classList.toggle('is-scrolled', window.scrollY > 110);
   scrollTicking = false;
 }
 window.addEventListener('scroll', () => {
