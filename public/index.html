@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Ninaivu Handmades — personalised photo frames and gifts. Scan Your Memories with our photo scanning service." />
+    <title>Ninaivu Handmades | Scan Your Memories</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="site-header" id="siteHeader">
+      <nav class="nav container">
+        <a href="#home" class="brand">
+          <span class="brand-mark">N</span>
+          <span class="brand-name">Ninaivu Handmades</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#gallery">Collections</a></li>
+          <li><a href="#scanning">Photo Scanning</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact" class="btn btn-solid btn-small">Contact Us</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero" id="home">
+        <div class="container hero-inner">
+          <p class="hero-eyebrow">Handcrafted with love</p>
+          <h1 class="hero-title">Ninaivu<br />Handmades</h1>
+          <p class="hero-tagline">Scan Your Memories <span class="heart">&hearts;</span></p>
+          <p class="hero-sub">
+            Personalised photo frames and keepsake gifts, where every frame
+            hides a story waiting to come alive.
+          </p>
+          <div class="hero-actions">
+            <a href="#ar" class="btn btn-solid btn-large" id="arBtnHero">Experience AR</a>
+            <a href="#gallery" class="btn btn-outline btn-large">View Collections</a>
+          </div>
+          <div class="hero-frame" aria-hidden="true">
+            <img
+              src="https://images.pexels.com/photos/8861589/pexels-photo-8861589.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+              alt=""
+              loading="eager"
+            />
+          </div>
+        </div>
+        <div class="hero-fade" aria-hidden="true"></div>
+      </section>
+
+      <!-- AR teaser strip -->
+      <section class="ar-strip" id="ar">
+        <div class="container ar-inner">
+          <div class="ar-text">
+            <span class="badge">Coming soon on this page</span>
+            <h2>Hold your phone near a frame. Watch the memory play.</h2>
+            <p>
+              Soon, our frames will come alive with augmented reality. Point
+              your camera, and the photo inside plays its video, right there on
+              the frame. For now, peek at what the experience feels like.
+            </p>
+            <button class="btn btn-solid" id="arDemoBtn">Experience AR</button>
+          </div>
+          <div class="ar-visual" id="arVisual" aria-hidden="true">
+            <div class="ar-phone">
+              <div class="ar-phone-notch"></div>
+              <div class="ar-phone-screen">
+                <img
+                  src="https://images.pexels.com/photos/30173140/pexels-photo-30173140.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+                  alt=""
+                />
+                <div class="ar-corners"><span></span><span></span><span></span><span></span></div>
+                <div class="ar-scanline"></div>
+                <div class="ar-label">Memory recognised &bull; playing&hellip;</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery / products -->
+      <section class="section gallery" id="gallery">
+        <div class="container">
+          <p class="eyebrow">Our Collections</p>
+          <h2 class="section-title">Frames &amp; Gifts Made Personal</h2>
+          <p class="section-sub">
+            Each piece is handmade to order, with your photographs at the heart
+            of it. Here are a few favourites from recent collections.
+          </p>
+          <div class="grid gallery-grid">
+            <article class="card">
+              <div class="card-img">
+                <img
+                  src="https://images.pexels.com/photos/35228217/pexels-photo-35228217.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+                  alt="Wedding table decorated with framed photos and flowers"
+                  loading="lazy"
+                />
+                <span class="card-tag">Wedding</span>
+              </div>
+              <div class="card-body">
+                <h3>Wedding Memory Frames</h3>
+                <p>Framed table d&eacute;cor that carries your wedding photos and dates, handmade for the day and the years after.</p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img">
+                <img
+                  src="https://images.pexels.com/photos/7501385/pexels-photo-7501385.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+                  alt="Wooden frame with embroidered art on a table with flowers"
+                  loading="lazy"
+                />
+                <span class="card-tag">Home</span>
+              </div>
+              <div class="card-body">
+                <h3>Embroidered Wood Frames</h3>
+                <p>Solid wood frames paired with hand embroidery, made to sit beautifully on any shelf or side table.</p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img">
+                <img
+                  src="https://images.pexels.com/photos/30173140/pexels-photo-30173140.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+                  alt="Rustic wooden frame holding Polaroid photos"
+                  loading="lazy"
+                />
+                <span class="card-tag">Rustic</span>
+              </div>
+              <div class="card-body">
+                <h3>Polaroid Cluster Frames</h3>
+                <p>A rustic frame that holds a cluster of mini polaroids — perfect for birthdays, graduations and anniversaries.</p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img">
+                <img
+                  src="https://images.pexels.com/photos/6869484/pexels-photo-6869484.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+                  alt="Cozy corner with vintage lamp and ornate photo frames"
+                  loading="lazy"
+                />
+                <span class="card-tag">Vintage</span>
+              </div>
+              <div class="card-body">
+                <h3>Vintage Ornate Frames</h3>
+                <p>Ornate, old-world frames that give family photographs the dignity of a museum wall, at home.</p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img">
+                <img
+                  src="https://images.pexels.com/photos/5486845/pexels-photo-5486845.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+                  alt="Hand holding a gift box tied with satin ribbon"
+                  loading="lazy"
+                />
+                <span class="card-tag">Gifting</span>
+              </div>
+              <div class="card-body">
+                <h3>Keepsake Gift Boxes</h3>
+                <p>Hand-wrapped gift boxes with a personalised frame inside — a gift that stays long after the wrapping is gone.</p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img">
+                <img
+                  src="https://images.pexels.com/photos/3234896/pexels-photo-3234896.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+                  alt="Old black-and-white photographs in a vintage wooden box"
+                  loading="lazy"
+                />
+                <span class="card-tag">Heritage</span>
+              </div>
+              <div class="card-body">
+                <h3>Heritage Memory Boxes</h3>
+                <p>Restored and framed old family photographs, presented in a keepsake box for the generations to come.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How scanning works -->
+      <section class="section scanning" id="scanning">
+        <div class="container">
+          <p class="eyebrow eyebrow-light">Photo Scanning</p>
+          <h2 class="section-title">How Photo Scanning Works</h2>
+          <p class="section-sub">
+            From a shoebox of old prints to living memories on your wall —
+            here is the journey every photo takes with us.
+          </p>
+          <div class="steps">
+            <div class="step">
+              <span class="step-num">1</span>
+              <h3>Bring or Send Your Photos</h3>
+              <p>Drop off your printed photographs, albums or negatives at our studio, or courier them to us safely packed.</p>
+            </div>
+            <div class="step-arrow" aria-hidden="true">&rarr;</div>
+            <div class="step">
+              <span class="step-num">2</span>
+              <h3>We Scan With Care</h3>
+              <p>Every print is dusted, handled with cotton gloves and scanned at high resolution — colour-corrected and cleaned up.</p>
+            </div>
+            <div class="step-arrow" aria-hidden="true">&rarr;</div>
+            <div class="step">
+              <span class="step-num">3</span>
+              <h3>You Choose a Frame</h3>
+              <p>Pick a handmade frame and finish. We print your digitised photo and place it inside, ready for your wall.</p>
+            </div>
+            <div class="step-arrow" aria-hidden="true">&rarr;</div>
+            <div class="step">
+              <span class="step-num">4</span>
+              <h3>Scan the Frame, Relive It</h3>
+              <p>Soon, scanning the frame with your phone will play the attached video memory — a birthday greeting, a wedding dance, a voice note.</p>
+            </div>
+          </div>
+          <div class="scanning-photos">
+            <img
+              src="https://images.pexels.com/photos/6274899/pexels-photo-6274899.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+              alt="Vintage family photo albums with black and white photographs"
+              loading="lazy"
+            />
+            <img
+              src="https://images.pexels.com/photos/8848784/pexels-photo-8848784.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+              alt="Hands examining family photographs in an album"
+              loading="lazy"
+            />
+            <img
+              src="https://images.pexels.com/photos/4394514/pexels-photo-4394514.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+              alt="Vintage family photographs with daisies and an antique key"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section class="section about" id="about">
+        <div class="container about-inner">
+          <div class="about-text">
+            <p class="eyebrow">Our Story</p>
+            <h2 class="section-title">Made by Hand, Kept by Heart</h2>
+            <p>
+              Ninaivu means "memory" — and that is all we make. Every frame is
+              cut, sanded, painted and finished by hand in our small studio.
+              We believe a photograph deserves more than a factory-moulded
+              frame: it deserves a home that was made slowly, with care.
+            </p>
+            <p>
+              What began as gifts for friends and family has grown into a
+              little workshop where we combine traditional craft with new
+              technology — so your memories are not just displayed, but truly
+              relived.
+            </p>
+            <a href="#contact" class="btn btn-solid">Say Hello</a>
+          </div>
+          <div class="about-img">
+            <img
+              src="https://images.pexels.com/photos/35228216/pexels-photo-35228216.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+              alt="Handmade craft table with photos and flowers"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="section testimonials">
+        <div class="container">
+          <p class="eyebrow">Kind Words</p>
+          <h2 class="section-title">From Our Customers</h2>
+          <div class="grid testimonial-grid">
+            <figure class="testimonial">
+              <blockquote>
+                "The frame arrived beautifully packed with a handwritten note.
+                My mother cried when she saw her wedding photo in it. Worth
+                every rupee."
+              </blockquote>
+              <figcaption>Priya R. &mdash; Chennai</figcaption>
+            </figure>
+            <figure class="testimonial">
+              <blockquote>
+                "They scanned my grandmother's brittle old albums so gently.
+                The restored prints look better than the originals. Truly
+                memory keepers."
+              </blockquote>
+              <figcaption>Arun K. &mdash; Bengaluru</figcaption>
+            </figure>
+            <figure class="testimonial">
+              <blockquote>
+                "Ordered ten keepsake boxes for my sister's baby shower. Every
+                single one was unique and perfect. The AR idea is going to be
+                magical."
+              </blockquote>
+              <figcaption>Fathima S. &mdash; Coimbatore</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="section contact" id="contact">
+        <div class="container contact-inner">
+          <div class="contact-text">
+            <p class="eyebrow eyebrow-light">Get in Touch</p>
+            <h2 class="section-title">Let's Preserve Your Memories</h2>
+            <p class="section-sub">
+              Tell us about the photos you'd like framed or scanned. We'll
+              reply within a day with ideas and pricing.
+            </p>
+            <ul class="contact-points">
+              <li>Free consultation on frame &amp; paper choices</li>
+              <li>Safe, insured handling of original photographs</li>
+              <li>No payment needed until you approve the design</li>
+            </ul>
+          </div>
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="field">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="e.g. Meena Sharma" required />
+            </div>
+            <div class="field">
+              <label for="phone">Phone or WhatsApp</label>
+              <input type="tel" id="phone" name="phone" placeholder="e.g. 98765 43210" required />
+            </div>
+            <div class="field">
+              <label for="message">What would you like to make?</label>
+              <textarea id="message" name="message" rows="4" placeholder="e.g. I have my parents' 50th anniversary photos to frame&hellip;" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-solid btn-large btn-full">Send Enquiry</button>
+            <p class="form-note" id="formNote" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-mark">N</span>
+          <div>
+            <p class="footer-name">Ninaivu Handmades</p>
+            <p class="footer-tagline">Scan Your Memories &hearts;</p>
+          </div>
+        </div>
+        <ul class="footer-links">
+          <li><a href="#gallery">Collections</a></li>
+          <li><a href="#scanning">Photo Scanning</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <p class="footer-copy">&copy; 2026 Ninaivu Handmades. All memories reserved.</p>
+      </div>
+    </footer>
+
+    <!-- AR preview modal -->
+    <div class="modal" id="arModal" role="dialog" aria-modal="true" aria-labelledby="arModalTitle" hidden>
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-card">
+        <button class="modal-close" data-close-modal aria-label="Close preview">&times;</button>
+        <span class="badge">AR Preview</span>
+        <h3 id="arModalTitle">This is a sneak peek of the AR experience</h3>
+        <p>
+          In the next stage, your phone camera will recognise our frames and
+          play hidden video memories right on top of them. Here is how it
+          will look.
+        </p>
+        <div class="modal-demo">
+          <div class="ar-phone">
+            <div class="ar-phone-notch"></div>
+            <div class="ar-phone-screen">
+              <img
+                src="https://images.pexels.com/photos/30173140/pexels-photo-30173140.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
+                alt=""
+              />
+              <div class="ar-corners"><span></span><span></span><span></span><span></span></div>
+              <div class="ar-scanline"></div>
+              <div class="ar-label">Memory recognised &bull; playing&hellip;</div>
+            </div>
+          </div>
+        </div>
+        <p class="modal-hint">The scanning animation shows how the camera will lock onto a frame and bring the memory to life.</p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
