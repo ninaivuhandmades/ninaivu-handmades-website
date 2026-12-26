@@ -288,3 +288,55 @@ h1,h2,h3,.collection-info h3,.process-grid h3{font-family:'Fraunces','Playfair D
   .phone-demo{width:96px;height:190px;}
   .phone-video-window{height:94px;}
 }
+
+
+/* ===== Smooth logo, technology title and phone-to-frame scan sequence ===== */
+.floating-brand{background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;filter:none!important;will-change:transform;animation:brandArrive 1.25s cubic-bezier(.22,.75,.2,1) both;}
+.floating-brand img{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;filter:none!important;border-radius:0!important;}
+.floating-brand span{background:transparent!important;border:0!important;box-shadow:none!important;}
+@keyframes brandArrive{0%{opacity:0;transform:translateX(-50%) translateY(18px) scale(.94);filter:blur(5px)}100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1);filter:blur(0)}}
+.floating-brand.is-scrolled{animation:none;transition:top 1s cubic-bezier(.22,.75,.2,1),left 1s cubic-bezier(.22,.75,.2,1),transform 1s cubic-bezier(.22,.75,.2,1),gap 1s cubic-bezier(.22,.75,.2,1);}
+.technology-eyebrow{display:none!important;}
+.technology-stamp{position:absolute;z-index:6;right:1%;bottom:22px;min-width:190px;padding:13px 17px 12px 20px;display:flex;flex-direction:column;gap:3px;color:#f9f1e5;background:linear-gradient(115deg,#39271b,#6a4932);border:1px solid #d8b58a66;box-shadow:0 12px 28px #30221926;overflow:hidden;animation:techStampFloat 5.5s ease-in-out infinite;}
+.technology-stamp:before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 25%,#fff2 48%,transparent 68%);transform:translateX(-120%);animation:stampShimmer 5s 1s ease-in-out infinite;}
+.technology-stamp small{font:700 8px 'Manrope',sans-serif;letter-spacing:.24em;color:#e5bd96;}
+.technology-stamp b{font:600 16px 'Fraunces','Playfair Display',serif;letter-spacing:.02em;white-space:nowrap;}
+.technology-stamp i{font:600 6px 'Manrope',sans-serif;letter-spacing:.16em;color:#e5d2bc;font-style:normal;}
+.tech-orbit{position:absolute;right:10px;top:10px;width:24px;height:24px;border:1px solid #e6c49b80;border-radius:50%;}
+.tech-orbit:after{content:"";position:absolute;inset:5px;border:1px solid #e6c49b80;border-radius:50%;}
+@keyframes techStampFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes stampShimmer{0%,65%,100%{transform:translateX(-120%)}82%{transform:translateX(120%)}}
+/* Keep the wooden frame still and unmistakably physical; the phone does the scanning. */
+.physical-frame{animation:frameLift 1.3s cubic-bezier(.22,.75,.2,1) both!important;transform:rotateX(1deg) rotateY(-1deg)!important;}
+.phone-demo{width:124px;height:232px;right:2%;top:51%;padding:6px;border-width:2px;border-radius:22px;transform:translateY(-45%) rotate(-5deg);animation:phoneScanJourney 7s cubic-bezier(.45,0,.25,1) infinite!important;}
+.phone-demo-screen{border-radius:15px;padding:17px 6px 7px;}
+.phone-demo-top{font-size:5px;}
+.phone-video-window{height:120px;border-radius:4px;}
+.phone-video-window img{animation:phoneMemoryReveal 7s ease-in-out infinite!important;}
+.phone-mode:after{content:" / MEMORY";color:#a66d48;}
+.camera-reticle{position:absolute;z-index:3;inset:14px 10px;border:1px solid #fff9;opacity:1;animation:reticleFade 7s ease-in-out infinite;}
+.camera-reticle:before,.camera-reticle:after{content:"";position:absolute;width:13px;height:13px;border-color:#fff;border-style:solid;}
+.camera-reticle:before{left:-1px;top:-1px;border-width:2px 0 0 2px;}
+.camera-reticle:after{right:-1px;bottom:-1px;border-width:0 2px 2px 0;}
+.camera-scan-line{position:absolute;z-index:4;left:8px;right:8px;top:12px;height:2px;background:#fff4ba;box-shadow:0 0 9px #fff4ba;animation:phoneScanLine 7s ease-in-out infinite;}
+.phone-play{opacity:0;animation:phonePlayReveal 7s ease-in-out infinite!important;}
+.phone-video-label,.phone-video-meta,.phone-progress,.phone-controls{opacity:0;animation:phoneUiReveal 7s ease-in-out infinite;}
+.phone-demo-top .phone-mode{animation:modeSwap 7s ease-in-out infinite;}
+.scan-connection{right:15%;width:27%;top:50%;transform:rotate(-9deg);transform-origin:right center;animation:connectionPulse 7s ease-in-out infinite;}
+@keyframes phoneScanJourney{0%,8%{right:2%;transform:translateY(-45%) rotate(-5deg)}32%,46%{right:25%;transform:translateY(-47%) rotate(-1deg)}65%,100%{right:2%;transform:translateY(-45%) rotate(-5deg)}}
+@keyframes phoneScanLine{0%,35%{top:12px;opacity:1}47%,100%{top:calc(100% - 18px);opacity:0}}
+@keyframes reticleFade{0%,38%{opacity:1}50%,100%{opacity:0}}
+@keyframes phoneMemoryReveal{0%,42%{transform:scale(1.04);filter:brightness(.78) saturate(.75)}55%,100%{transform:scale(1.12);filter:brightness(1) saturate(1)}}
+@keyframes phonePlayReveal{0%,44%{opacity:0}54%,100%{opacity:1}}
+@keyframes phoneUiReveal{0%,48%{opacity:0}58%,100%{opacity:1}}
+@keyframes modeSwap{0%,42%{color:#52694e}52%,100%{color:#986142}}
+@media(max-width:650px){
+ .technology-stamp{right:0;bottom:14px;min-width:164px;padding:10px 12px 9px 14px;}
+ .technology-stamp b{font-size:13px;}
+ .technology-stamp small{font-size:7px;}
+ .technology-stamp i{font-size:5px;}
+ .phone-demo{width:102px;height:194px;right:1%;}
+ .phone-video-window{height:94px;}
+ @keyframes phoneScanJourney{0%,8%{right:1%;transform:translateY(-45%) rotate(-5deg)}32%,46%{right:22%;transform:translateY(-47%) rotate(-1deg)}65%,100%{right:1%;transform:translateY(-45%) rotate(-5deg)}}
+}
+@media(prefers-reduced-motion:reduce){.floating-brand,.technology-stamp,.phone-demo,.phone-video-window img,.camera-reticle,.camera-scan-line,.phone-play,.phone-video-label,.phone-video-meta,.phone-progress,.phone-controls,.scan-connection{animation:none!important;transition:none!important}.camera-reticle{opacity:.25}.phone-play,.phone-video-label,.phone-video-meta,.phone-progress,.phone-controls{opacity:1}}
