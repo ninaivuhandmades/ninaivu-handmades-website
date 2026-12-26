@@ -340,3 +340,53 @@ h1,h2,h3,.collection-info h3,.process-grid h3{font-family:'Fraunces','Playfair D
  @keyframes phoneScanJourney{0%,8%{right:1%;transform:translateY(-45%) rotate(-5deg)}32%,46%{right:22%;transform:translateY(-47%) rotate(-1deg)}65%,100%{right:1%;transform:translateY(-45%) rotate(-5deg)}}
 }
 @media(prefers-reduced-motion:reduce){.floating-brand,.technology-stamp,.phone-demo,.phone-video-window img,.camera-reticle,.camera-scan-line,.phone-play,.phone-video-label,.phone-video-meta,.phone-progress,.phone-controls,.scan-connection{animation:none!important;transition:none!important}.camera-reticle{opacity:.25}.phone-play,.phone-video-label,.phone-video-meta,.phone-progress,.phone-controls{opacity:1}}
+
+
+/* FINAL OPENING SEQUENCE: large centred logo first, then a smooth scroll dock. */
+.floating-brand{
+  position:fixed!important; z-index:80!important; top:43vh!important; left:50%!important;
+  width:min(92vw,520px)!important; max-width:calc(100vw - 24px)!important;
+  display:flex!important; flex-direction:column!important; align-items:center!important;
+  justify-content:center!important; gap:5px!important; white-space:nowrap!important;
+  transform:translate(-50%,-50%) scale(1)!important; transform-origin:center center!important;
+  transition:top .95s cubic-bezier(.2,.78,.18,1),left .95s cubic-bezier(.2,.78,.18,1),transform .95s cubic-bezier(.2,.78,.18,1),gap .95s!important;
+}
+.floating-brand img{width:clamp(180px,27vw,250px)!important;height:clamp(180px,27vw,250px)!important;object-fit:contain!important;filter:none!important;}
+.floating-brand span{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;line-height:1.05!important;}
+.floating-brand b{font:600 clamp(30px,5vw,43px)/1.05 'Fraunces','Playfair Display',serif!important;}
+.floating-brand small{font:700 10px 'Manrope',sans-serif!important;letter-spacing:.34em!important;margin-top:5px!important;}
+.floating-brand.is-scrolled{top:8px!important;left:12px!important;width:auto!important;max-width:calc(100vw - 24px)!important;gap:0!important;transform:translate(0,0) scale(.34)!important;transform-origin:top left!important;}
+.site-header{background:#f7f1e7ed!important;}
+.site-header .brand{visibility:hidden!important;pointer-events:none!important;}
+main>.hero{min-height:100svh!important;padding:calc(43vh + 145px) max(7vw,30px) 28px!important;display:grid!important;align-items:end!important;}
+.hero-copy{max-width:560px!important;}
+.hero-visual{margin-bottom:12px!important;}
+/* The technology message appears as its own section after the logo/hero opening. */
+.technology-intro{position:relative;isolation:isolate;overflow:hidden;min-height:190px;padding:48px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;color:#f9f1e5;background:linear-gradient(115deg,#302219,#6b4b34 55%,#39271b);}
+.technology-intro:before{content:"";position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 30%,#fff2 48%,transparent 65%);transform:translateX(-100%);animation:introSweep 6s ease-in-out infinite;pointer-events:none;}
+.technology-intro .tech-orbit{position:absolute;right:12%;top:24%;width:72px;height:72px;border:1px solid #e6c49b88;border-radius:50%;animation:orbitPulse 4s ease-in-out infinite;}
+.technology-intro .tech-orbit:after{content:"";position:absolute;inset:13px;border:1px solid #e6c49b88;border-radius:50%;}
+.technology-intro small{font:700 10px 'Manrope',sans-serif;letter-spacing:.3em;color:#e5bd96;}
+.technology-intro h2{font:600 clamp(25px,4vw,39px)/1.1 'Fraunces','Playfair Display',serif;letter-spacing:.08em;margin:0;color:#fff8ed;}
+.technology-intro p{font:600 8px 'Manrope',sans-serif;letter-spacing:.24em;color:#e5d2bc;margin:0;}
+@keyframes introSweep{0%,62%,100%{transform:translateX(-100%)}82%{transform:translateX(100%)}}
+@keyframes orbitPulse{0%,100%{transform:scale(.92);opacity:.45}50%{transform:scale(1.08);opacity:1}}
+/* Keep the frame straight and physical; the separate phone faces it directly. */
+.physical-frame{transform:none!important;}
+.phone-demo{right:2%!important;transform:translateY(-45%) rotate(0deg)!important;animation:phoneScanStraight 7s cubic-bezier(.45,0,.25,1) infinite!important;}
+@keyframes phoneScanStraight{0%,8%{right:2%;transform:translateY(-45%) rotate(0deg)}32%,46%{right:25%;transform:translateY(-47%) rotate(0deg)}65%,100%{right:2%;transform:translateY(-45%) rotate(0deg)}}
+.scan-connection{transform:rotate(0deg)!important;}
+@media(max-width:650px){
+ .floating-brand{top:42vh!important;gap:3px!important;width:calc(100vw - 20px)!important;}
+ .floating-brand img{width:clamp(174px,48vw,205px)!important;height:clamp(174px,48vw,205px)!important;}
+ .floating-brand b{font-size:clamp(29px,8vw,36px)!important;}
+ .floating-brand.is-scrolled{top:7px!important;left:9px!important;transform:scale(.30)!important;}
+ main>.hero{display:block!important;padding:calc(42vh + 135px) 23px 23px!important;min-height:100svh!important;}
+ .hero-visual{height:300px!important;margin:15px -10px 0!important;}
+ .technology-intro{min-height:165px;padding:38px 18px;}
+ .technology-intro .tech-orbit{right:5%;width:48px;height:48px;}
+ .phone-demo{right:1%!important;}
+ @keyframes phoneScanStraight{0%,8%{right:1%;transform:translateY(-45%) rotate(0deg)}32%,46%{right:22%;transform:translateY(-47%) rotate(0deg)}65%,100%{right:1%;transform:translateY(-45%) rotate(0deg)}}
+}
+@media(max-width:390px){main>.hero{padding-top:calc(42vh + 125px)!important;}}
+@media(prefers-reduced-motion:reduce){.floating-brand,.technology-intro:before,.technology-intro .tech-orbit,.phone-demo{animation:none!important;transition:none!important}}
