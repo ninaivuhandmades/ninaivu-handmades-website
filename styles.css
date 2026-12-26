@@ -216,3 +216,75 @@ main,section,.section{min-width:0;max-width:100%}
  .floating-brand,.hero-copy,.hero-visual,.physical-frame,.frame-shadow,.scan-status span,.phone-demo,.phone-video-window img,.phone-play,.phone-progress span,.scan-connection,.collection-card:nth-child(even) .collection-image img,.collection-card:nth-child(odd) .collection-image img{animation:none!important;transition:none!important;}
  .reveal{opacity:1;transform:none;}
 }
+
+
+/* ===== Ninaivu opening identity: larger emblem with brand name underneath ===== */
+.floating-brand{
+  top:112px;left:50%;width:min(94vw,390px);max-width:calc(100vw - 20px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  transform:translateX(-50%);transform-origin:top center;white-space:normal;
+  transition:top .75s cubic-bezier(.2,.8,.2,1),left .75s cubic-bezier(.2,.8,.2,1),transform .75s cubic-bezier(.2,.8,.2,1),gap .75s;
+}
+.floating-brand img{width:clamp(142px,23vw,190px);height:clamp(142px,23vw,190px);object-fit:contain;flex:none;}
+.floating-brand span{display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.05;text-align:center;}
+.floating-brand b{font-family:'Fraunces','Playfair Display',serif;font-size:clamp(29px,5vw,42px);font-weight:600;letter-spacing:.005em;white-space:nowrap;}
+.floating-brand small{font:700 10px 'Manrope',sans-serif;letter-spacing:.34em;margin-top:3px;}
+.floating-brand.is-scrolled{top:9px;left:16px;width:auto;max-width:calc(100vw - 32px);gap:0;transform:scale(.38);transform-origin:top left;}
+
+/* Logo opening is followed immediately by the technology feature. */
+main>.magical{margin-top:255px;}
+main>.hero{padding-top:82px;min-height:720px;}
+.technology-eyebrow{font-family:'Manrope',sans-serif;font-size:clamp(19px,2.2vw,25px);font-weight:800;letter-spacing:.11em;line-height:1.35;margin-bottom:20px;}
+.magical h2{font-family:'Fraunces','Playfair Display',serif;font-size:clamp(64px,7vw,88px);line-height:.98;letter-spacing:-.035em;margin-bottom:25px;}
+.magical-copy>p:not(.eyebrow){font-size:clamp(16px,1.35vw,18px);line-height:1.85;}
+
+/* Real-frame + separate smartphone camera preview. The frame stays the main object. */
+.physical-frame-scene{min-height:480px;}
+.physical-frame{width:min(82%,490px);margin-right:68px;}
+.phone-demo{right:1%;top:51%;width:150px;height:275px;transform:translateY(-45%) rotate(2deg);}
+.phone-demo-screen{padding-top:19px;}
+.phone-video-window{height:145px;}
+.scan-status{font-size:9px;letter-spacing:.15em;}
+.scan-connection{right:14%;width:30%;}
+
+/* More distinctive but readable heading hierarchy. */
+h1,h2,h3,.collection-info h3,.process-grid h3{font-family:'Fraunces','Playfair Display',serif;}
+.collection-info h3{font-size:clamp(20px,2vw,25px);font-weight:600;}
+@media(max-width:900px){
+  .floating-brand img{width:160px;height:160px;}
+  main>.magical{margin-top:245px;}
+  .physical-frame{width:78%;margin-right:54px;}
+  .phone-demo{width:126px;height:238px;right:0;}
+  .phone-video-window{height:122px;}
+}
+@media(max-width:650px){
+  .floating-brand{top:88px;width:calc(100vw - 20px);gap:2px;}
+  .floating-brand img{width:clamp(142px,42vw,170px);height:clamp(142px,42vw,170px);}
+  .floating-brand b{font-size:clamp(29px,8vw,36px);}
+  .floating-brand small{font-size:9px;letter-spacing:.3em;}
+  .floating-brand.is-scrolled{top:8px;left:10px;transform:scale(.34);}
+  main>.magical{margin-top:238px;}
+  main>.hero{padding-top:65px;}
+  .technology-eyebrow{font-size:18px;letter-spacing:.07em;}
+  .magical h2{font-size:clamp(57px,15vw,72px);}
+  .magical-copy>p:not(.eyebrow){font-size:15px;}
+  .magical-visual{min-height:490px;padding:42px 8px 58px;}
+  .physical-frame-scene{min-height:360px;}
+  .physical-frame{width:76%;margin-right:48px;padding:12px;}
+  .phone-demo{width:105px;height:204px;right:0;top:52%;padding:5px;border-radius:18px;}
+  .phone-demo-screen{border-radius:13px;padding:14px 5px 6px;}
+  .phone-demo-top{font-size:5px;margin-bottom:6px;}
+  .phone-video-window{height:104px;}
+  .phone-video-meta b{font-size:6px;}
+  .phone-video-meta small,.phone-controls{font-size:5px;}
+  .phone-play{width:23px;height:23px;font-size:8px;}
+  .phone-video-label{font-size:5px;}
+  .scan-connection{right:13%;width:33%;top:50%;}
+}
+@media(max-width:390px){
+  .floating-brand{top:82px;}
+  .floating-brand img{width:138px;height:138px;}
+  main>.magical{margin-top:224px;}
+  .phone-demo{width:96px;height:190px;}
+  .phone-video-window{height:94px;}
+}
